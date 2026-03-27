@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ngidam Pedas — Menu Dimsum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=Jost:wght@200;300;400;500&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --r1:#7A0010;--r2:#A01020;--r3:#C42030;
+  --gold:#B8962E;--gold2:#D4AF5A;--gold3:#EDD98A;
+  --ink:#100404;--ink2:#1A0606;
+  --paper:#FBF6EE;--muted:#6A3A3A;--line:rgba(120,0,10,0.1);
+}
+*{-webkit-font-smoothing:antialiased}
+body{font-family:"Jost",sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:900;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");opacity:.5}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 55%,rgba(150,10,20,0.18) 0%,transparent 70%),repeating-linear-gradient(0deg,transparent,transparent 72px,rgba(160,16,24,0.035) 72px,rgba(160,16,24,0.035) 73px),repeating-linear-gradient(90deg,transparent,transparent 72px,rgba(160,16,24,0.035) 72px,rgba(160,16,24,0.035) 73px)}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(ellipse 40% 40% at 50% 52%,rgba(196,32,48,0.12) 0%,transparent 65%);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.hero-kanji{position:absolute;font-family:"Noto Serif SC",serif;font-size:clamp(160px,26vw,360px);color:rgba(160,16,24,0.05);user-select:none;pointer-events:none;top:50%;left:50%;transform:translate(-50%,-52%);letter-spacing:-6px;line-height:1}
+.hero-top-rule{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold2) 25%,var(--gold3) 50%,var(--gold2) 75%,transparent)}
+.hero-bottom-rule{position:absolute;bottom:72px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(180,150,46,0.18) 40%,rgba(180,150,46,0.18) 60%,transparent)}
+.hero-body{flex:1;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 24px 56px}
+.hero-kicker{font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--gold2);font-weight:300;margin-bottom:28px;opacity:0;animation:up .8s .1s ease forwards}
+.hero-logo-box{position:relative;opacity:0;animation:up 1s .25s ease forwards}
+.hero-logo-img{display:block;width:clamp(200px,34vw,420px);max-width:84vw;height:auto;object-fit:contain;border-radius:4px;box-shadow:0 0 0 1px rgba(180,150,46,0.2),0 8px 48px rgba(0,0,0,0.55),0 0 60px rgba(180,16,24,0.2);transition:box-shadow .4s}
+.hero-logo-img:hover{box-shadow:0 0 0 1px rgba(180,150,46,0.35),0 12px 60px rgba(0,0,0,0.6),0 0 80px rgba(180,16,24,0.3)}
+.hero-logo-box::before,.hero-logo-box::after{content:"";position:absolute;width:18px;height:18px;border-color:var(--gold2);border-style:solid}
+.hero-logo-box::before{top:-6px;left:-6px;border-width:2px 0 0 2px}
+.hero-logo-box::after{bottom:-6px;right:-6px;border-width:0 2px 2px 0}
+.corner-tr,.corner-bl{position:absolute;width:18px;height:18px;border-color:var(--gold2);border-style:solid}
+.corner-tr{top:-6px;right:-6px;border-width:2px 2px 0 0}
+.corner-bl{bottom:-6px;left:-6px;border-width:0 0 2px 2px}
+.hero-orn{display:flex;align-items:center;gap:14px;margin:28px 0 20px;opacity:0;animation:up .8s .5s ease forwards}
+.hero-orn::before,.hero-orn::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero-orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-orn-dot{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.hero-sub{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.28);font-weight:200;opacity:0;animation:up .8s .6s ease forwards}
+.hero-nav{position:relative;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.06)}
+.hero-nav-btn{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.32);background:none;border:none;border-right:1px solid rgba(255,255,255,.06);padding:20px 32px;cursor:pointer;font-family:"Jost",sans-serif;font-weight:400;position:relative;transition:color .3s,background .3s}
+.hero-nav-btn:first-child{border-left:1px solid rgba(255,255,255,.06)}
+.hero-nav-btn::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--r3);transform:scaleX(0);transition:transform .35s}
+.hero-nav-btn:hover{color:#fff;background:rgba(255,255,255,.03)}
+.hero-nav-btn:hover::after{transform:scaleX(1)}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTION HEAD */
+.s-head{text-align:center;padding:72px 24px 44px}
+.s-eye{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--r2);margin-bottom:14px}
+.s-eye::before,.s-eye::after{content:"";width:26px;height:1px;background:var(--r2);opacity:.45}
+.s-title{font-family:"Cormorant Garamond",serif;font-size:clamp(32px,5vw,56px);font-weight:700;color:var(--ink);line-height:1}
+.s-title em{font-style:italic;color:var(--r2);font-weight:300}
+.s-rule{width:42px;height:2px;background:linear-gradient(90deg,var(--r2),var(--gold));margin:16px auto 0}
+
+/* TABS */
+.cat-strip{display:flex;justify-content:center;flex-wrap:wrap;max-width:600px;margin:0 auto 48px;border:1px solid var(--line)}
+.cat-btn{font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:13px 28px;background:transparent;color:var(--muted);border:none;border-right:1px solid var(--line);cursor:pointer;font-family:"Jost",sans-serif;font-weight:400;transition:background .25s,color .25s}
+.cat-btn:last-child{border-right:none}
+.cat-btn.active,.cat-btn:hover{background:var(--r2);color:#fff}
+
+/* MENU */
+.menu-wrap{max-width:1200px;margin:0 auto;padding:0 32px 96px}
+.cat-section{display:none}.cat-section.active{display:block}
+.cat-label{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.cll{flex:1;height:1px;background:linear-gradient(270deg,var(--line),transparent)}
+.clr{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.clt{font-family:"Cormorant Garamond",serif;font-size:11px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--r2);white-space:nowrap}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;background:var(--line);border:1px solid var(--line);margin-bottom:52px}
+
+/* CARD */
+.card{background:var(--paper);position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.card:hover{transform:scale(1.016);z-index:4}
+.img-wrap{position:relative;overflow:hidden;height:206px}
+.c-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;background:var(--ink2)}
+.card:hover .c-img{transform:scale(1.07)}
+.img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 42%,rgba(16,4,4,.52) 100%);pointer-events:none}
+
+/* ADD BUTTON */
+.add-btn{position:absolute;bottom:12px;right:12px;z-index:5;width:34px;height:34px;border-radius:50%;background:var(--r2);border:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 14px rgba(0,0,0,0.4);transition:background .2s,transform .15s}
+.add-btn:hover{background:var(--r3);transform:scale(1.12)}
+.add-btn:active{transform:scale(.94)}
+
+/* QTY CONTROL */
+.qty-ctrl{position:absolute;bottom:10px;right:10px;z-index:5;display:none;align-items:center;background:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.5)}
+.qty-ctrl.show{display:flex}
+.qb{width:30px;height:30px;background:none;border:none;color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.qb:hover{background:var(--r2)}
+.qn{min-width:24px;text-align:center;color:#fff;font-size:13px;font-weight:500;font-family:"Jost",sans-serif}
+
+/* BADGE */
+.badge{position:absolute;top:13px;left:0;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:5px 13px 5px 10px;font-weight:500;font-family:"Jost",sans-serif;clip-path:polygon(0 0,100% 0,90% 100%,0 100%);z-index:4}
+.bb{background:var(--r2);color:#fff}.bn{background:var(--gold);color:var(--ink)}.bh{background:var(--ink);color:var(--r3)}
+.bd{background:#C9567A;color:#fff}
+
+/* CARD BODY */
+.cb{padding:18px 20px 22px;border-top:2px solid transparent;background:var(--paper);transition:border-color .3s}
+.card:hover .cb{border-top-color:var(--r3)}
+.cat-section#cat-dessert .card:hover .cb{border-top-color:#C9567A}
+.cn{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;color:var(--ink);line-height:1.15;margin-bottom:6px}
+.cd{font-size:12px;font-weight:300;color:var(--muted);line-height:1.7;margin-bottom:14px}
+.cf{display:flex;align-items:center;justify-content:space-between}
+.cp{font-family:"Cormorant Garamond",serif;font-size:20px;font-weight:600;color:var(--r2)}
+.cp small{font-family:"Jost",sans-serif;font-size:10px;font-weight:300;color:var(--muted);letter-spacing:1px}
+.spice{display:flex;gap:3px}
+.sd{width:6px;height:6px;border-radius:50%;background:rgba(120,0,10,.14)}
+.sd.on{background:var(--r3)}
+.sweet .sd{background:rgba(180,80,120,.13)}
+.sweet .sd.on{background:#C9567A}
+
+/* FEATURED */
+.cf-card{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.cf-card .img-wrap{height:100%;min-height:270px}
+.cf-card .cb{padding:36px 42px;display:flex;flex-direction:column;justify-content:center}
+.cf-card .cn{font-size:30px;margin-bottom:10px}
+.cf-card .cd{font-size:13px;margin-bottom:20px}
+.cf-card .cp{font-size:26px}
+
+/* DESSERT accent */
+.cat-section#cat-dessert .add-btn{background:#C9567A}
+.cat-section#cat-dessert .add-btn:hover{background:#E06090}
+.cat-section#cat-dessert .qb:hover{background:#C9567A}
+
+/* FLOATING CART */
+.cart-fab{position:fixed;bottom:28px;right:28px;z-index:8000;background:var(--r2);color:#fff;border:none;border-radius:50px;padding:14px 22px;display:none;align-items:center;gap:10px;cursor:pointer;font-family:"Jost",sans-serif;font-size:13px;font-weight:500;letter-spacing:1px;box-shadow:0 6px 32px rgba(160,16,32,0.45);transition:background .2s,transform .2s}
+.cart-fab.show{display:flex}
+.cart-fab:hover{background:var(--r3);transform:translateY(-2px)}
+.fab-count{background:rgba(255,255,255,.25);border-radius:12px;padding:2px 8px;font-size:12px;font-weight:600}
+.fab-total{font-size:12px;opacity:.85}
+
+/* DRAWER OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(10,2,2,0.6);z-index:8500;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(3px)}
+.overlay.show{opacity:1;pointer-events:all}
+
+/* DRAWER */
+.drawer{position:fixed;bottom:0;left:0;right:0;z-index:9000;background:var(--paper);border-radius:20px 20px 0 0;max-height:88vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .4s cubic-bezier(.23,1,.32,1);box-shadow:0 -8px 48px rgba(0,0,0,0.3)}
+.drawer.show{transform:translateY(0)}
+.drawer-handle{width:40px;height:4px;background:var(--line);border-radius:2px;margin:14px auto 0}
+.drawer-head{padding:16px 24px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700;color:var(--ink)}
+.drawer-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);padding:4px}
+.drawer-body{overflow-y:auto;flex:1;padding:16px 24px}
+.d-empty{text-align:center;padding:48px 0;color:var(--muted);font-size:13px;letter-spacing:1px;line-height:2}
+.d-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.d-item:last-child{border-bottom:none}
+.d-img{width:54px;height:54px;object-fit:cover;border-radius:4px;flex-shrink:0;background:var(--ink2)}
+.d-info{flex:1;min-width:0}
+.d-name{font-family:"Cormorant Garamond",serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.d-price{font-size:12px;color:var(--r2);font-weight:500}
+.d-qty{display:flex;align-items:center;background:var(--ink);border-radius:20px;overflow:hidden}
+.db{width:28px;height:28px;background:none;border:none;color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.db:hover{background:var(--r2)}
+.dn{min-width:22px;text-align:center;color:#fff;font-size:12px;font-weight:500;font-family:"Jost",sans-serif}
+
+/* FORM */
+.d-form{padding:16px 24px 0;display:none}
+.d-form-title{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:500}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.field input,.field textarea{width:100%;padding:10px 14px;background:#F0E6D4;border:1px solid var(--line);font-family:"Jost",sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:2px;transition:border-color .2s}
+.field input:focus,.field textarea:focus{border-color:var(--r2)}
+.field textarea{resize:vertical;min-height:58px}
+
+/* ORDER TYPE TOGGLE */
+.order-type{display:flex;gap:0;margin-bottom:14px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.ot-btn{flex:1;padding:10px 0;background:transparent;border:none;font-family:"Jost",sans-serif;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.ot-btn.active{background:var(--r2);color:#fff}
+.ot-btn:not(.active):hover{background:rgba(160,16,32,0.07)}
+
+/* DRAWER FOOTER */
+.d-foot{padding:14px 24px 28px;border-top:1px solid var(--line);background:var(--paper)}
+.d-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.d-total-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+.d-total-val{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;color:var(--ink)}
+.wa-btn{width:100%;padding:15px;background:#25D366;color:#fff;border:none;border-radius:4px;font-family:"Jost",sans-serif;font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .2s,transform .15s}
+.wa-btn:hover{background:#1ebe5d;transform:translateY(-1px)}
+.wa-btn svg{width:20px;height:20px;fill:#fff;flex-shrink:0}
+
+/* INFO */
+.info{background:var(--ink);display:grid;grid-template-columns:repeat(4,1fr)}
+.ic{padding:42px 20px;text-align:center;border-right:1px solid rgba(255,255,255,.05);position:relative;overflow:hidden;transition:background .3s}
+.ic:last-child{border-right:none}
+.ic:hover{background:rgba(160,16,24,.1)}
+.ic::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--r3),transparent);transform:scaleX(0);transition:transform .4s}
+.ic:hover::after{transform:scaleX(1)}
+.ii{font-size:26px;display:block;margin-bottom:12px}
+.it{font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:600;color:#fff;margin-bottom:5px}
+.id{font-size:12px;font-weight:200;color:rgba(255,255,255,.28);line-height:1.7}
+
+/* FOOTER */
+footer{background:#070101;padding:52px 32px 32px;text-align:center;border-top:1px solid rgba(160,16,24,.12)}
+.footer-logo-box{position:relative;display:inline-block;margin-bottom:10px}
+.footer-logo-img{width:150px;height:auto;object-fit:contain;border-radius:3px;box-shadow:0 0 0 1px rgba(180,150,46,0.18),0 4px 20px rgba(0,0,0,0.5);display:block}
+.footer-logo-box::before,.footer-logo-box::after{content:"";position:absolute;width:12px;height:12px;border-color:rgba(180,150,46,0.4);border-style:solid}
+.footer-logo-box::before{top:-4px;left:-4px;border-width:1px 0 0 1px}
+.footer-logo-box::after{bottom:-4px;right:-4px;border-width:0 1px 1px 0}
+.fc-tr,.fc-bl{position:absolute;width:12px;height:12px;border-color:rgba(180,150,46,0.4);border-style:solid}
+.fc-tr{top:-4px;right:-4px;border-width:1px 1px 0 0}
+.fc-bl{bottom:-4px;left:-4px;border-width:0 0 1px 1px}
+.fsub{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,.18);margin:8px 0 24px}
+.frule{width:1px;height:32px;background:linear-gradient(to bottom,var(--r2),transparent);margin:0 auto 24px}
+.fcopy{font-size:11px;font-weight:200;color:rgba(255,255,255,.13);letter-spacing:2px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.06s}.d2{transition-delay:.13s}.d3{transition-delay:.2s}.d4{transition-delay:.27s}
+
+/* RESPONSIVE */
+@media(max-width:840px){.cf-card{grid-template-columns:1fr}.cf-card .img-wrap{min-height:210px}.info{grid-template-columns:repeat(2,1fr)}.ic{border-bottom:1px solid rgba(255,255,255,.05)}}
+@media(max-width:540px){.menu-wrap{padding:0 12px 72px}.hero-nav-btn{padding:16px 14px;font-size:9px}.cat-btn{padding:11px 16px;font-size:9px}.grid{grid-template-columns:1fr}.info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-glow"></div>
+  <div class="hero-top-rule"></div><div class="hero-bottom-rule"></div>
+  <div class="hero-body">
+    <div class="hero-logo-box">
+      <div class="corner-tr"></div><div class="corner-bl"></div>
+      <img class="hero-logo-img" src="bg.jpeg" alt="Ngidam Pedas">
+    </div>
+    <div class="hero-orn"><div class="hero-orn-dot"></div></div>
+    <p class="hero-sub">Handmade &middot; Fresh Daily &middot; Spiced to Perfection</p>
+  </div>
+  <nav class="hero-nav">
+    <button class="hero-nav-btn" onclick="go('kukus',0)">Dimsum Kukus</button>
+    <button class="hero-nav-btn" onclick="go('goreng',1)">Dimsum Goreng</button>
+    <button class="hero-nav-btn" onclick="go('dessert',2)">Dessert</button>
+  </nav>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="s-head reveal">
+    <p class="s-eye">Menu Kami</p>
+    <h2 class="s-title">Pilihan <em>Spesial</em></h2>
+    <div class="s-rule"></div>
+  </div>
+  <div class="cat-strip reveal">
+    <button class="cat-btn active" onclick="go('kukus',0)">Dimsum Kukus</button>
+    <button class="cat-btn" onclick="go('goreng',1)">Dimsum Goreng</button>
+    <button class="cat-btn" onclick="go('dessert',2)">Dessert</button>
+  </div>
+  <div class="menu-wrap">
+
+    <!-- ============================================================
+         KUKUS — index 0, 1, 2, 3, 4
+    ============================================================ -->
+    <div class="cat-section active" id="cat-kukus">
+      <div class="cat-label"><div class="cll"></div><span class="clt">Dimsum Kukus</span><div class="clr"></div></div>
+      <div class="grid">
+
+        <!-- index 0 -->
+        <div class="card cf-card reveal d1">
+          <div class="img-wrap">
+            <img class="c-img" src="mentai.jpeg" alt="Dimsum Mentai">
+            <span class="badge bb">Best Seller</span>
+            <button class="add-btn" onclick="add(0)">+</button>
+            <div class="qty-ctrl" id="q0"><button class="qb" onclick="chg(0,-1)">&#8722;</button><span class="qn" id="qn0">1</span><button class="qb" onclick="chg(0,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Dimsum Mentai</div>
+            <div class="cf">
+              <div class="cp">Rp 28.000 <small>/ isi 6</small></div>
+              <div class="spice"><div class="sd on"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- index 1 -->
+        <div class="card reveal d1">
+          <div class="img-wrap">
+            <img class="c-img" src="mentai.jpeg" alt="Dimsum Mentai Isi 8">
+            <button class="add-btn" onclick="add(1)">+</button>
+            <div class="qty-ctrl" id="q1"><button class="qb" onclick="chg(1,-1)">&#8722;</button><span class="qn" id="qn1">1</span><button class="qb" onclick="chg(1,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Dimsum Mentai</div>
+            <div class="cf">
+              <div class="cp">Rp 35.000 <small>/ isi 8</small></div>
+              <div class="spice"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- index 2 -->
+        <div class="card reveal d2">
+          <div class="img-wrap">
+            <img class="c-img" src="mixmentai.jpeg" alt="Mix Mentai">
+            <button class="add-btn" onclick="add(2)">+</button>
+            <div class="qty-ctrl" id="q2"><button class="qb" onclick="chg(2,-1)">&#8722;</button><span class="qn" id="qn2">1</span><button class="qb" onclick="chg(2,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Mix Mentai</div>
+            <div class="cf">
+              <div class="cp">Rp 33.000 <small>/ isi 6 (kukus 4, goreng 2)</small></div>
+              <div class="spice"><div class="sd on"></div><div class="sd on"></div><div class="sd"></div><div class="sd"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- index 3 -->
+        <div class="card reveal d3">
+          <div class="img-wrap">
+            <img class="c-img" src="ori.jpeg" alt="Dimsum Ori Isi 4">
+            <button class="add-btn" onclick="add(3)">+</button>
+            <div class="qty-ctrl" id="q3"><button class="qb" onclick="chg(3,-1)">&#8722;</button><span class="qn" id="qn3">1</span><button class="qb" onclick="chg(3,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Dimsum Ori</div>
+            <div class="cf">
+              <div class="cp">Rp 15.000 <small>/ isi 4</small></div>
+              <div class="spice"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- index 4 -->
+        <div class="card reveal d4">
+          <div class="img-wrap">
+            <img class="c-img" src="ori.jpeg" alt="Dimsum Ori Isi 6">
+            <button class="add-btn" onclick="add(4)">+</button>
+            <div class="qty-ctrl" id="q4"><button class="qb" onclick="chg(4,-1)">&#8722;</button><span class="qn" id="qn4">1</span><button class="qb" onclick="chg(4,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Dimsum Ori</div>
+            <div class="cf">
+              <div class="cp">Rp 21.000 <small>/ isi 6</small></div>
+              <div class="spice"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============================================================
+         GORENG — index 5, 6
+    ============================================================ -->
+    <div class="cat-section" id="cat-goreng">
+      <div class="cat-label"><div class="cll"></div><span class="clt">Dimsum Goreng</span><div class="clr"></div></div>
+      <div class="grid">
+
+        <!-- index 5 -->
+        <div class="card cf-card reveal">
+          <div class="img-wrap">
+            <img class="c-img" src="gorengmentai.jpeg" alt="Dimsum Goreng Mentai">
+            <span class="badge bb">Favorit</span>
+            <button class="add-btn" onclick="add(5)">+</button>
+            <div class="qty-ctrl" id="q5"><button class="qb" onclick="chg(5,-1)">&#8722;</button><span class="qn" id="qn5">1</span><button class="qb" onclick="chg(5,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Dimsum Goreng Mentai</div>
+            <div class="cf">
+              <div class="cp">Rp 28.000 <small>/ isi 4</small></div>
+              <div class="spice"><div class="sd on"></div><div class="sd"></div><div class="sd"></div><div class="sd"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- index 6 -->
+        <div class="card reveal d1">
+          <div class="img-wrap">
+            <img class="c-img" src="gorengori.jpeg" alt="Dimsum Goreng Ori">
+            <button class="add-btn" onclick="add(6)">+</button>
+            <div class="qty-ctrl" id="q6"><button class="qb" onclick="chg(6,-1)">&#8722;</button><span class="qn" id="qn6">1</span><button class="qb" onclick="chg(6,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Dimsum Goreng Ori</div>
+            <div class="cf">
+              <div class="cp">Rp 15.000 <small>/ isi 3</small></div>
+              <div class="spice"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============================================================
+         DESSERT — index 7, 8, 9, 10
+    ============================================================ -->
+    <div class="cat-section" id="cat-dessert">
+      <div class="cat-label"><div class="cll"></div><span class="clt">🍮 Dessert</span><div class="clr"></div></div>
+      <div class="grid">
+
+        <!-- index 7 -->
+        <div class="card cf-card reveal d1">
+          <div class="img-wrap">
+            <img class="c-img" src="dessert1.jpeg" alt="Pudding Susu Leci">
+            <span class="badge bd">Best Seller</span>
+            <button class="add-btn" onclick="add(7)">+</button>
+            <div class="qty-ctrl" id="q7"><button class="qb" onclick="chg(7,-1)">&#8722;</button><span class="qn" id="qn7">1</span><button class="qb" onclick="chg(7,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Coming soon</div>
+            <div class="cf">
+              <div class="cp">Rp. 000 <small>/ cup</small></div>
+              <div class="spice sweet"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- index 8 -->
+        <div class="card reveal d1">
+          <div class="img-wrap">
+            <img class="c-img" src="dessert2.jpeg" alt="Egg Tart">
+            <span class="badge bn">New</span>
+            <button class="add-btn" onclick="add(8)">+</button>
+            <div class="qty-ctrl" id="q8"><button class="qb" onclick="chg(8,-1)">&#8722;</button><span class="qn" id="qn8">1</span><button class="qb" onclick="chg(8,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Coming soon</div>
+            <div class="cf">
+              <div class="cp">Rp.000 <small>/ isi 2</small></div>
+              <div class="spice sweet"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- index 9 -->
+        <div class="card reveal d2">
+          <div class="img-wrap">
+            <img class="c-img" src="dessert3.jpeg" alt="Mochi Isi">
+            <button class="add-btn" onclick="add(9)">+</button>
+            <div class="qty-ctrl" id="q9"><button class="qb" onclick="chg(9,-1)">&#8722;</button><span class="qn" id="qn9">1</span><button class="qb" onclick="chg(9,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Coming soon</div>
+            <div class="cf">
+              <div class="cp">Rp. 000 <small>/ isi 4</small></div>
+              <div class="spice sweet"><div class="sd on"></div><div class="sd on"></div><div class="sd on"></div><div class="sd"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- index 10 -->
+        <div class="card reveal d3">
+          <div class="img-wrap">
+            <img class="c-img" src="dessert4.jpeg" alt="Bola Ubi Wijen">
+            <button class="add-btn" onclick="add(10)">+</button>
+            <div class="qty-ctrl" id="q10"><button class="qb" onclick="chg(10,-1)">&#8722;</button><span class="qn" id="qn10">1</span><button class="qb" onclick="chg(10,1)">+</button></div>
+          </div>
+          <div class="cb">
+            <div class="cn">Coming soon</div>
+            <div class="cf">
+              <div class="cp">Rp. 000 <small>/ isi 5</small></div>
+              <div class="spice sweet"><div class="sd on"></div><div class="sd on"></div><div class="sd"></div><div class="sd"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INFO -->
+<div class="info reveal">
+  <div class="ic"><span class="ii">&#129334;</span><div class="it">Handmade Daily</div></div>
+  <div class="ic"><span class="ii">&#127798;&#65039;</span><div class="it">Pedasnya Pas</div></div>
+  <div class="ic"><span class="ii">&#128640;</span><div class="it">Delivery Cepat</div></div>
+  <div class="ic"><span class="ii">&#10024;</span><div class="it">Bahan Premium</div></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo-box">
+    <div class="fc-tr"></div><div class="fc-bl"></div>
+    <img class="footer-logo-img" src="bg.jpeg" alt="Ngidam Pedas">
+  </div>
+  <div class="frule"></div>
+  <p class="fcopy">&copy; 2025 Ngidam Pedas &middot; All Rights Reserved &middot; @ngidampedas</p>
+</footer>
+
+<!-- FLOATING CART -->
+<button class="cart-fab" id="cartFab" onclick="openDrawer()">
+  &#128722;
+  <span class="fab-count" id="fabCount">0</span>
+  <span class="fab-total" id="fabTotal">Rp 0</span>
+</button>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-head">
+    <span class="drawer-title">Pesanan Kamu &#128722;</span>
+    <button class="drawer-close" onclick="closeDrawer()">&#10005;</button>
+  </div>
+  <div class="drawer-body" id="dBody">
+    <p class="d-empty" id="dEmpty">Belum ada pesanan &#x1F95F;<br><span style="font-size:11px">Tambah menu dulu yuk!</span></p>
+    <div id="dItems"></div>
+  </div>
+  <div class="d-form" id="dForm">
+    <p class="d-form-title">Info Pengiriman</p>
+    <div class="order-type">
+      <button class="ot-btn active" id="btnAmbil" onclick="setType('ambil')">&#x1F6B6; Diambil</button>
+      <button class="ot-btn" id="btnAntar" onclick="setType('antar')">&#x1F6F5; Diantar</button>
+    </div>
+    <div class="field"><label>Nama</label><input type="text" id="fNama" placeholder="Nama kamu"></div>
+    <div class="field"><label>Nomor HP / WA</label><input type="tel" id="fHP" placeholder="08xxxxxxxxxx"></div>
+    <div class="field" id="fieldAlamat" style="display:none"><label>Alamat Lengkap</label><textarea id="fAlamat" placeholder="Jl. ... No. ... Bandung"></textarea></div>
+    <div class="field"><label>Catatan (opsional)</label><input type="text" id="fCatatan" placeholder="Extra pedas, tanpa bawang..."></div>
+  </div>
+  <div class="d-foot">
+    <div class="d-total">
+      <span class="d-total-label">Total Pesanan</span>
+      <span class="d-total-val" id="dTotal">Rp 0</span>
+    </div>
+    <button class="wa-btn" onclick="sendWA()">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.122 1.532 5.862L.057 23.5l5.793-1.517A11.943 11.943 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 0 1-5.007-1.372l-.36-.213-3.44.902.918-3.352-.234-.374A9.818 9.818 0 0 1 2.182 12C2.182 6.58 6.58 2.182 12 2.182S21.818 6.58 21.818 12 17.42 21.818 12 21.818z"/></svg>
+      Pesan via WhatsApp
+    </button>
+  </div>
+</div>
+
+<script>
+var WA = "6285196038921";
+
+// INDEX MAP (urut sesuai HTML di atas):
+// KUKUS  : 0=Dimsum Mentai isi6, 1=Dimsum Mentai isi8, 2=Mix Mentai,
+//           3=Dimsum Ori isi4, 4=Dimsum Ori isi6
+// GORENG : 5=Goreng Mentai isi4, 6=Goreng Ori isi3
+// DESSERT: 7=Pudding Susu Leci, 8=Egg Tart, 9=Mochi Isi, 10=Bola Ubi Wijen
+
+var MENU = [
+  // KUKUS
+  {nama:"Dimsum Mentai",          harga:28000, sat:"isi 6",  img:"mentai.jpeg"},     // 0
+  {nama:"Dimsum Mentai",          harga:35000, sat:"isi 8",  img:"mentai.jpeg"},     // 1
+  {nama:"Mix Mentai",             harga:33000, sat:"isi 6",  img:"mixmentai.jpeg"},  // 2
+  {nama:"Dimsum Ori",             harga:15000, sat:"isi 4",  img:"ori.jpeg"},        // 3
+  {nama:"Dimsum Ori",             harga:21000, sat:"isi 6",  img:"ori.jpeg"},        // 4
+  // GORENG
+  {nama:"Dimsum Goreng Mentai",   harga:28000, sat:"isi 4",  img:"gorengmentai.jpeg"}, // 5
+  {nama:"Dimsum Goreng Ori",      harga:15000, sat:"isi 3",  img:"gorengori.jpeg"},    // 6
+  // DESSERT
+  {nama:"Coming soon",      harga:000, sat:"cup",    img:"dessert1.jpeg"},   // 7
+  {nama:"Coming soon",               harga:000, sat:"isi 2",  img:"dessert2.jpeg"},   // 8
+  {nama:"Coming soon",              harga:000, sat:"isi 4",  img:"dessert3.jpeg"},   // 9
+  {nama:"Coming soon",         harga:000, sat:"isi 5",  img:"dessert4.jpeg"},   // 10
+];
+
+var cart = {};
+
+function rp(n){return "Rp "+n.toLocaleString("id-ID")}
+function totalQty(){var t=0;Object.keys(cart).forEach(function(k){t+=cart[k]});return t}
+function totalRp(){var t=0;Object.keys(cart).forEach(function(k){t+=MENU[+k].harga*cart[k]});return t}
+
+function add(id){
+  cart[id]=(cart[id]||0)+1;
+  syncCard(id);updateFab();
+}
+function chg(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0)delete cart[id];
+  syncCard(id);updateFab();renderItems();
+}
+function syncCard(id){
+  var qty=cart[id]||0;
+  var btn=document.querySelector('.add-btn[onclick="add('+id+')"]');
+  var ctrl=document.getElementById("q"+id);
+  var num=document.getElementById("qn"+id);
+  if(qty>0){
+    if(btn)btn.style.display="none";
+    if(ctrl)ctrl.classList.add("show");
+    if(num)num.textContent=qty;
+  }else{
+    if(btn)btn.style.display="flex";
+    if(ctrl)ctrl.classList.remove("show");
+  }
+}
+function updateFab(){
+  var n=totalQty(),h=totalRp();
+  var fab=document.getElementById("cartFab");
+  document.getElementById("fabCount").textContent=n;
+  document.getElementById("fabTotal").textContent=rp(h);
+  if(n>0)fab.classList.add("show"); else fab.classList.remove("show");
+  document.getElementById("dTotal").textContent=rp(h);
+}
+function openDrawer(){
+  renderItems();
+  document.getElementById("overlay").classList.add("show");
+  document.getElementById("drawer").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeDrawer(){
+  document.getElementById("overlay").classList.remove("show");
+  document.getElementById("drawer").classList.remove("show");
+  document.body.style.overflow="";
+}
+function renderItems(){
+  var empty=document.getElementById("dEmpty");
+  var items=document.getElementById("dItems");
+  var form=document.getElementById("dForm");
+  var keys=Object.keys(cart);
+  if(keys.length===0){
+    empty.style.display="block";
+    items.innerHTML="";
+    form.style.display="none";
+    document.getElementById("dTotal").textContent=rp(0);
+    return;
+  }
+  empty.style.display="none";
+  form.style.display="block";
+  var h="";
+  keys.forEach(function(k){
+    var m=MENU[+k],q=cart[k];
+    h+='<div class="d-item">';
+    h+='<img class="d-img" src="'+m.img+'" alt="'+m.nama+'">';
+    h+='<div class="d-info"><div class="d-name">'+m.nama+'</div><div class="d-price">'+rp(m.harga)+' / '+m.sat+'</div></div>';
+    h+='<div class="d-qty"><button class="db" onclick="chg('+k+',-1)">&#8722;</button><span class="dn">'+q+'</span><button class="db" onclick="chg('+k+',1)">+</button></div>';
+    h+='</div>';
+  });
+  items.innerHTML=h;
+  document.getElementById("dTotal").textContent=rp(totalRp());
+}
+var orderType="ambil";
+function setType(t){
+  orderType=t;
+  document.getElementById("btnAmbil").classList.toggle("active",t==="ambil");
+  document.getElementById("btnAntar").classList.toggle("active",t==="antar");
+  document.getElementById("fieldAlamat").style.display=t==="antar"?"block":"none";
+}
+function sendWA(){
+  var nama=document.getElementById("fNama").value.trim();
+  var hp=document.getElementById("fHP").value.trim();
+  var alamat=document.getElementById("fAlamat").value.trim();
+  var catatan=document.getElementById("fCatatan").value.trim();
+  if(!nama){alert("Mohon isi nama kamu ya \ud83d\ude0a");return}
+  if(!hp){alert("Mohon isi nomor HP/WA kamu ya \ud83d\ude0a");return}
+  if(orderType==="antar"&&!alamat){alert("Mohon isi alamat pengiriman ya \ud83d\ude0a");return}
+  if(Object.keys(cart).length===0){alert("Keranjang masih kosong!");return}
+  var tipe=orderType==="antar"?"\ud83d\ude9a *Diantar*":"\ud83d\udeb6 *Diambil Sendiri*";
+  var b=["Halo *Ngidam Pedas* \ud83c\udf36\ufe0f, saya mau pesan:",""];
+  Object.keys(cart).forEach(function(k){
+    var m=MENU[+k],q=cart[k];
+    b.push("\u2022 *"+m.nama+"* x"+q+" ("+m.sat+") = "+rp(m.harga*q));
+  });
+  b.push("","*Total: "+rp(totalRp())+"*","","\ud83d\udce6 *Jenis Pesanan:* "+tipe,"","\ud83d\udccb *Info Pemesan:*");
+  b.push("Nama: "+nama,"No. HP: "+hp);
+  if(orderType==="antar")b.push("Alamat: "+alamat);
+  if(catatan)b.push("Catatan: "+catatan);
+  b.push("","Terima kasih! \ud83d\ude4f");
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(b.join("\n")),"_blank");
+}
+
+var cats=["kukus","goreng","dessert"];
+function go(id,idx){
+  cats.forEach(function(c){document.getElementById("cat-"+c).classList.remove("active")});
+  document.querySelectorAll(".cat-btn").forEach(function(b){b.classList.remove("active")});
+  document.getElementById("cat-"+id).classList.add("active");
+  document.querySelectorAll(".cat-btn")[idx].classList.add("active");
+  setTimeout(rev,60);
+}
+function rev(){
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if(el.getBoundingClientRect().top<window.innerHeight-50)el.classList.add("in");
+  });
+}
+window.addEventListener("scroll",rev,{passive:true});
+rev();
+</script>
+</body>
+</html>
